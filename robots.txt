@@ -3,5 +3,6 @@ Allow: /
 Disallow: /detalles
 Disallow: /blindfate/
 Disallow: /invitacion
+Disallow: /mesa
 
 Sitemap: https://vitaexperience.studio/sitemap.xml

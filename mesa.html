@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Encuentra tu mesa · Vita Experience</title>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{
+  --ivory:#F8F6F1; --paper:#FFFDF9; --sand:#D8CFC2; --sand-3:#F1ECE3; --sage-ink:#5E6253; --ink:#2F3129;
+  --gold:#B8913A; --gold-lo:#8E6F33; --line:rgba(184,145,58,.38); --line-soft:rgba(184,145,58,.2); --rosa:#E4007C; --rosa-ink:#C4006B;
+  --foil:linear-gradient(100deg,#8E6F33 0%,#D9B45B 30%,#B8913A 50%,#E6CF94 68%,#9C7A3A 100%);
+  --f-display:'Instrument Serif','Didot',Georgia,serif; --f-body:'Instrument Sans','Helvetica Neue',Arial,sans-serif;
+}
+:root[dir="rtl"]{--f-display:'Frank Ruhl Libre','Times New Roman',serif;--f-body:'Heebo','Arial Hebrew',Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--ivory);color:var(--ink);font-family:var(--f-body);-webkit-font-smoothing:antialiased}
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(40px,env(safe-area-inset-top)) 26px max(40px,env(safe-area-inset-bottom))}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 80% 45% at 50% -10%,rgba(216,207,194,.9),transparent 70%),radial-gradient(ellipse 50% 40% at 100% 100%,rgba(165,170,152,.22),transparent 70%),radial-gradient(ellipse 40% 35% at 0% 100%,rgba(228,0,124,.06),transparent 70%),var(--ivory)}
+.frame{position:fixed;inset:12px;border:1px solid var(--line);pointer-events:none}
+.frame::after{content:"";position:absolute;inset:4px;border:1px solid var(--line-soft)}
+.langs{position:fixed;top:max(22px,env(safe-area-inset-top));inset-inline-end:26px;display:flex}
+.langs button{background:none;border:0;padding:6px 8px;font:500 11px var(--f-body);letter-spacing:.14em;color:var(--sage-ink)}
+.langs button[aria-pressed="true"]{color:var(--rosa-ink)}
+.langs button+button{border-inline-start:1px solid var(--line)}
+.card{width:100%;max-width:420px;text-align:center}
+.eyebrow{font-size:11px;font-weight:500;letter-spacing:.36em;text-transform:uppercase;color:var(--gold-lo);display:flex;align-items:center;justify-content:center;gap:12px;margin:0}
+.eyebrow::before,.eyebrow::after{content:"";width:26px;height:1px;background:var(--gold)}
+h1{font-family:var(--f-display);font-weight:400;font-size:clamp(40px,11vw,56px);line-height:1.05;margin:14px 0 6px}
+.amp{font-style:italic;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--sage-ink);margin:0 0 28px;font-size:16px}
+form{display:flex;flex-direction:column;gap:12px}
+input{width:100%;font:400 18px var(--f-body);color:var(--ink);padding:16px 18px;border:1px solid var(--line);border-radius:999px;background:var(--paper);text-align:center}
+input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,145,58,.15)}
+button.go{font:500 13px var(--f-body);letter-spacing:.22em;text-transform:uppercase;padding:16px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);cursor:pointer}
+button.go:disabled{opacity:.5}
+.res{margin-top:26px;min-height:40px}
+.hit{background:var(--paper);border:1px solid var(--line-soft);border-radius:22px;padding:22px 18px;margin-bottom:12px;animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.hit small{display:block;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-lo)}
+.hit .nm{font-size:15px;color:var(--sage-ink);margin:2px 0 10px}
+.hit .tb{font-family:var(--f-display);font-size:46px;line-height:1}
+.pick{display:block;width:100%;text-align:start;background:var(--paper);border:1px solid var(--line-soft);border-radius:14px;padding:12px 16px;margin-bottom:8px;font:400 16px var(--f-body);color:var(--ink);cursor:pointer}
+.pick:hover{border-color:var(--gold)}
+.msg{color:var(--sage-ink);font-size:15px}
+.again{background:none;border:0;color:var(--rosa-ink);text-decoration:underline;font:inherit;cursor:pointer;margin-top:6px}
+.foot{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-lo);opacity:.8}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="frame" aria-hidden="true"></div>
+<div class="langs" role="group" aria-label="Language"><button data-lang="es">ES</button><button data-lang="en">EN</button><button data-lang="he">עב</button></div>
+
+<main class="card">
+  <p class="eyebrow" data-i18n="eyebrow"></p>
+  <h1 id="couple">&nbsp;</h1>
+  <p class="lead" data-i18n="lead"></p>
+  <form id="f" autocomplete="off">
+    <input id="q" name="q" required minlength="2" autocapitalize="words" enterkeyhint="search">
+    <button class="go" id="go" data-i18n="find"></button>
+  </form>
+  <div class="res" id="res" aria-live="polite"></div>
+</main>
+<div class="foot">Vita Experience</div>
+
+<script>
+(function(){
+'use strict';
+var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyMXEvgIKOBkOClcrYgCEgar6tv85e5gY8MwyWhv-XyxtVTU9oIGHyvQclKYUf7Zjbf/exec';   // Apps Script "Vita · Mesas"
+var I18N={
+es:{eyebrow:'Bienvenidos',lead:'Escribe tu nombre y te decimos en qué mesa estás.',ph:'Tu nombre y apellido',find:'Ver mi mesa',table:'Tu mesa',
+which:'¿Cuál eres tú?',none:'No encontramos ese nombre. Prueba solo con tu apellido o pregunta en la entrada.',err:'No pudimos conectarnos. Intenta de nuevo o pregunta en la entrada.',again:'Buscar otro nombre',searching:'Buscando…',short:'Escribe al menos 2 letras.'},
+en:{eyebrow:'Welcome',lead:'Type your name and we’ll show you your table.',ph:'Your first and last name',find:'Find my table',table:'Your table',
+which:'Which one is you?',none:'We couldn’t find that name. Try just your last name or ask at the entrance.',err:'We couldn’t connect. Please try again or ask at the entrance.',again:'Search another name',searching:'Searching…',short:'Type at least 2 letters.'},
+he:{eyebrow:'ברוכים הבאים',lead:'כתבו את שמכם ונראה לכם באיזה שולחן אתם יושבים.',ph:'שם פרטי ומשפחה',find:'למצוא את השולחן',table:'השולחן שלכם',
+which:'מי מהם אתם?',none:'לא מצאנו את השם. נסו רק את שם המשפחה או שאלו בכניסה.',err:'אין חיבור. נסו שוב או שאלו בכניסה.',again:'חיפוש שם אחר',searching:'מחפש…',short:'כתבו לפחות 2 אותיות.'}};
+var qs=new URLSearchParams(location.search), WID=(qs.get('b')||'demo').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,40);
+var lang=qs.get('lang')||localStorage.getItem('vx-lang')||((navigator.language||'es').slice(0,2)==='he'?'he':((navigator.language||'es').slice(0,2)==='en'?'en':'es'));
+if(!I18N[lang])lang='es';
+var $=function(s){return document.querySelector(s)};
+function t(k){return I18N[lang][k]}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9֐-׿ ]/g,' ').replace(/\s+/g,' ').trim()}
+function setCouple(c){ if(!c)return; var p=String(c).split(/\s+(?:y|and)\s+|\s*&\s*/);
+  $('#couple').innerHTML = p.length===2 ? esc(p[0])+' <span class="amp">&amp;</span> '+esc(p[1]) : esc(c); document.title=c+' · '+t('table'); }
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='he'?'rtl':'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(function(el){el.textContent=t(el.getAttribute('data-i18n'))});
+  document.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===lang)});
+  $('#q').placeholder=t('ph'); localStorage.setItem('vx-lang',lang)}
+document.querySelectorAll('.langs button').forEach(function(b){b.onclick=function(){lang=b.dataset.lang;applyLang();$('#res').innerHTML=''}});
+
+/* local fallback (only works on the device that built the plan; used for previews) */
+function localPlan(){try{return JSON.parse(localStorage.getItem('vx-mesas-'+WID)||'null')}catch(e){return null}}
+function localFind(q){
+  var p=localPlan(); if(!p)return {ok:true,matches:[]};
+  var tb={}; p.tables.forEach(function(x){tb[x.id]=x.name});
+  return {ok:true,couple:p.couple,matches:match(p.guests.filter(function(g){return g.table}).map(function(g){return {name:g.name,table:tb[g.table]}}),q)};
+}
+function match(list,q){
+  var nq=norm(q), words=nq.split(' ');
+  var scored=list.map(function(g){var n=norm(g.name), s=0;
+    if(n===nq)s=100; else if(n.indexOf(nq)===0)s=80; else if(n.indexOf(nq)>-1)s=60;
+    else if(words.every(function(w){return n.indexOf(w)>-1}))s=50;
+    else if(words.some(function(w){return w.length>2&&n.split(' ').some(function(x){return x.indexOf(w)===0})}))s=20;
+    return {g:g,s:s}}).filter(function(x){return x.s>0}).sort(function(a,b){return b.s-a.s});
+  return scored.slice(0,6).map(function(x){return x.g});
+}
+
+function find(q){
+  if(!ENDPOINT) return Promise.resolve(localFind(q));
+  return fetch(ENDPOINT+'?action=find&b='+encodeURIComponent(WID)+'&q='+encodeURIComponent(q)).then(function(r){return r.json()});
+}
+var TBL={es:'Mesa',en:'Table',he:'שולחן'};
+function tname(s){var m=String(s).match(/^(?:Mesa|Table|שולחן)\s+(\d+)$/);return m?TBL[lang]+' '+m[1]:s}
+function show(m){$('#res').innerHTML='<div class="hit"><small>'+esc(t('table'))+'</small><div class="nm">'+esc(m.name)+'</div><div class="tb">'+esc(tname(m.table))+'</div></div><button class="again" type="button" id="again">'+esc(t('again'))+'</button>'}
+$('#f').addEventListener('submit',function(e){
+  e.preventDefault(); var q=$('#q').value.trim(), res=$('#res');
+  if(q.length<2){res.innerHTML='<p class="msg">'+esc(t('short'))+'</p>';return}
+  $('#go').disabled=true; res.innerHTML='<p class="msg">'+esc(t('searching'))+'</p>';
+  find(q).then(function(r){
+    if(!r||!r.ok)throw 0; if(r.couple)setCouple(r.couple);
+    var m=r.matches||[];
+    if(!m.length){res.innerHTML='<p class="msg">'+esc(t('none'))+'</p>';return}
+    if(m.length===1||norm(m[0].name)===norm(q)){show(m[0]);return}
+    res.innerHTML='<p class="msg">'+esc(t('which'))+'</p>'+m.map(function(x,i){return '<button class="pick" type="button" data-i="'+i+'">'+esc(x.name)+'</button>'}).join('');
+    res.querySelectorAll('.pick').forEach(function(b){b.onclick=function(){show(m[+b.dataset.i])}});
+  }).catch(function(){res.innerHTML='<p class="msg">'+esc(t('err'))+'</p>'})
+    .then(function(){$('#go').disabled=false});
+});
+document.addEventListener('click',function(e){if(e.target.id==='again'){$('#res').innerHTML='';$('#q').value='';$('#q').focus()}});
+
+applyLang();
+if(ENDPOINT){fetch(ENDPOINT+'?action=info&b='+encodeURIComponent(WID)).then(function(r){return r.json()}).then(function(r){if(r&&r.couple)setCouple(r.couple)}).catch(function(){})}
+else {var p=localPlan(); if(p&&p.couple)setCouple(p.couple)}
+})();
+</script>
+</body>
+</html>

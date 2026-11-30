@@ -53,13 +53,26 @@
       ]
     },
     {
-      "source": "/(detalles|invitacion|invitacion-en|blindfate)(.*)",
+      "source": "/(detalles|invitacion|invitacion-en|blindfate|mesa|mesas)(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
           "value": "noindex"
         }
       ]
+    }
+  ],
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/demo",
+      "destination": "/invitacion",
+      "permanent": false
+    },
+    {
+      "source": "/demo/",
+      "destination": "/invitacion",
+      "permanent": false
     }
   ]
 }

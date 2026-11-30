@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Vita Experience · Acomodo de mesas</title>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{
+  --ivory:#F8F6F1; --paper:#FFFDF9; --sand:#D8CFC2; --sand-2:#E9E3D8; --sand-3:#F1ECE3;
+  --sage:#A5AA98; --sage-ink:#5E6253; --ink:#2F3129;
+  --gold:#B8913A; --gold-hi:#E6CF94; --gold-lo:#8E6F33; --line:rgba(184,145,58,.38); --line-soft:rgba(184,145,58,.2);
+  --rosa:#E4007C; --rosa-ink:#C4006B; --rosa-soft:rgba(228,0,124,.08);
+  --f-display:'Instrument Serif','Didot',Georgia,serif;
+  --f-body:'Instrument Sans','Helvetica Neue',Arial,sans-serif;
+  --side:320px;
+  color-scheme:light;
+}
+:root[dir="rtl"]{--f-display:'Frank Ruhl Libre','Times New Roman',serif;--f-body:'Heebo','Arial Hebrew',Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ivory);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:1px solid var(--rosa);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 22px;background:var(--paper);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mono{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:26px;line-height:1;background:linear-gradient(100deg,#8E6F33,#D9B45B 40%,#B8913A 60%,#E6CF94);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand .t{display:flex;flex-direction:column;min-width:0}
+.brand small{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-lo)}
+.brand b{font-family:var(--f-display);font-weight:400;font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spacer{flex:1}
+.status{font-size:12px;color:var(--sage-ink);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--sage)}
+.status.ok i{background:#6E9B6B}.status.busy i{background:var(--gold)}.status.err i{background:var(--rosa)}
+.btn{border:1px solid var(--line);background:var(--paper);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:500;letter-spacing:.02em;white-space:nowrap}
+.btn:hover{border-color:var(--gold)}
+.btn.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.pri:hover{background:#000}
+.btn.ghost{border-color:transparent;background:none}
+.langs{display:flex}
+.langs button{background:none;border:0;padding:6px 7px;font-size:11px;letter-spacing:.14em;color:var(--sage-ink)}
+.langs button[aria-pressed="true"]{color:var(--rosa-ink)}
+.langs button+button{border-inline-start:1px solid var(--line)}
+
+/* ---------- layout ---------- */
+.app{display:grid;grid-template-columns:var(--side) 1fr;min-height:calc(100vh - 70px)}
+.side{border-inline-end:1px solid var(--line);background:var(--paper);padding:18px;display:flex;flex-direction:column;gap:14px;position:sticky;top:70px;height:calc(100vh - 70px);overflow:hidden}
+.board{padding:22px 26px 80px;overflow:auto}
+
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{border:1px solid var(--line-soft);border-radius:12px;padding:8px 10px;background:var(--ivory)}
+.kpi b{display:block;font-family:var(--f-display);font-size:24px;font-weight:400;line-height:1.1}
+.kpi span{font-size:11px;color:var(--sage-ink);letter-spacing:.04em}
+
+.h{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-lo);margin:0;display:flex;align-items:center;justify-content:space-between}
+.search{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--ivory)}
+.pool{flex:1;overflow:auto;border:1px dashed var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px;min-height:120px;transition:background .15s}
+.pool.over{background:var(--rosa-soft);border-color:var(--rosa)}
+.empty{font-size:13px;color:var(--sage-ink);text-align:center;padding:18px 8px}
+
+.add{display:grid;grid-template-columns:1fr 64px auto;gap:6px}
+.add input{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--ivory);min-width:0}
+.links{display:flex;gap:6px;flex-wrap:wrap}
+.links .btn{font-size:12px;padding:6px 11px}
+
+/* ---------- guest chip ---------- */
+.chip{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--line-soft);border-radius:10px;background:var(--paper);font-size:14px;user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab}
+.chip:hover{border-color:var(--gold)}
+.chip.sel{border-color:var(--rosa);box-shadow:0 0 0 2px var(--rosa-soft)}
+.chip .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip .of{color:var(--sage-ink);font-size:12px;font-style:italic}
+.chip .s{font-size:11px;color:var(--gold-lo);border:1px solid var(--line-soft);border-radius:999px;padding:0 7px;white-space:nowrap}
+.chip .x{border:0;background:none;color:var(--sage-ink);font-size:16px;line-height:1;padding:0 2px;opacity:.6}
+.chip .x:hover{opacity:1;color:var(--rosa-ink)}
+.ghost-drag{position:fixed;z-index:100;pointer-events:none;opacity:.92;box-shadow:0 10px 30px rgba(47,49,41,.18);transform:rotate(-2deg)}
+.chip.dragging{opacity:.35}
+
+/* ---------- tables ---------- */
+.board-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.board-head h1{font-family:var(--f-display);font-weight:400;font-size:34px;margin:0;line-height:1.1}
+.board-head p{margin:2px 0 0;color:var(--sage-ink);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.table{background:var(--paper);border:1px solid var(--line-soft);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,background .15s}
+.table.over{border-color:var(--rosa);background:#FFF8FB}
+.table.full .ring b{color:var(--gold-lo)}
+.table.overflow{border-color:var(--rosa)}
+.ring{position:relative;width:150px;height:150px;margin:2px auto 0}
+.ring .disc{position:absolute;inset:26px;border-radius:50%;border:1px solid var(--line);background:radial-gradient(circle at 50% 35%,#fff,var(--sand-3));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px}
+.ring .disc input{width:100%;border:0;background:none;text-align:center;font-family:var(--f-display);font-size:19px;padding:0;line-height:1.1}
+.ring .disc input:focus{outline:none;border-bottom:1px solid var(--gold)}
+.ring .disc b{font-size:12px;font-weight:500;color:var(--sage-ink);letter-spacing:.06em}
+.seat{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;border:1px solid var(--sand);background:var(--paper)}
+.seat.on{background:var(--gold);border-color:var(--gold-lo)}
+.seat.ov{background:var(--rosa);border-color:var(--rosa-ink)}
+.tguests{display:flex;flex-direction:column;gap:5px;min-height:34px}
+.tguests .chip{padding:5px 8px;font-size:13px}
+.tfoot{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;color:var(--sage-ink)}
+.tfoot label{display:flex;align-items:center;gap:6px}
+.tfoot input{width:52px;border:1px solid var(--line-soft);border-radius:8px;padding:3px 6px;background:var(--ivory);text-align:center}
+.tfoot button{border:0;background:none;color:var(--sage-ink);font-size:12px;text-decoration:underline;padding:0}
+.tfoot button:hover{color:var(--rosa-ink)}
+.addtable{border:1px dashed var(--line);border-radius:18px;background:none;min-height:220px;color:var(--gold-lo);font-size:14px;letter-spacing:.06em}
+.addtable:hover{background:var(--paper)}
+
+/* ---------- dialogs ---------- */
+dialog{border:1px solid var(--line);border-radius:20px;background:var(--paper);padding:0;max-width:min(560px,94vw);width:100%;color:var(--ink);box-shadow:0 30px 80px rgba(47,49,41,.2)}
+dialog::backdrop{background:rgba(47,49,41,.35);backdrop-filter:blur(2px)}
+.dlg{padding:26px 28px 22px}
+.dlg h2{font-family:var(--f-display);font-weight:400;font-size:30px;margin:0 0 4px;line-height:1.1}
+.dlg .sub{margin:0 0 18px;color:var(--sage-ink);font-size:14px}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fld{display:flex;flex-direction:column;gap:5px;font-size:12px;letter-spacing:.04em;color:var(--sage-ink)}
+.fld input,.fld textarea{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--ivory);font-size:16px;color:var(--ink)}
+.fld.wide{grid-column:1/-1}
+.check{margin:14px 0 0;padding:10px 12px;border-radius:12px;font-size:13px;background:var(--sand-3)}
+.check.bad{background:var(--rosa-soft);color:var(--rosa-ink)}
+.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+textarea{resize:vertical;min-height:170px;font-family:var(--f-body)!important;font-size:14px!important}
+.copyrow{display:flex;gap:6px}
+.copyrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--ivory);font-size:13px}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;font-size:13px;z-index:200;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+
+/* ---------- mobile ---------- */
+.mtabs{display:none}
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}
+  .side{position:static;height:auto;max-height:none;border-inline-end:0;border-bottom:1px solid var(--line)}
+  .pool{max-height:46vh}
+  .board{padding:18px 14px 90px}
+  .grid{grid-template-columns:1fr;gap:12px}
+  .table{flex-direction:row;flex-wrap:wrap;align-items:center}
+  .table .ring{margin:0}
+  .table .tguests{flex:1;min-width:150px}
+  .table .tfoot{flex-basis:100%}
+  .ring{width:120px;height:120px}.ring .disc{inset:20px}.ring .disc input{font-size:16px}
+  .fields{grid-template-columns:1fr}
+  .top{position:static;padding:12px 14px;gap:8px}
+  .top .btn{padding:7px 11px;font-size:12px}
+  .side{top:0}
+  .mtabs{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--paper);border-top:1px solid var(--line)}
+  .mtabs button{flex:1;border:0;background:none;padding:14px;font-size:13px;letter-spacing:.06em}
+  .mtabs button[aria-pressed="true"]{color:var(--rosa-ink)}
+  .app[data-view="tables"] .side{display:none}
+  .app[data-view="guests"] .board{display:none}
+  .hint-tap{display:block!important}
+}
+.hint-tap{display:none;font-size:12px;color:var(--sage-ink);margin:0}
+@media print{
+  .top,.side,.mtabs,.tfoot,.addtable,.chip .x{display:none!important}
+  .app{display:block}.board{padding:0}.table{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="mono" aria-hidden="true">VX</span>
+    <div class="t"><small data-i18n="brand"></small><b id="coupleTitle"></b></div>
+  </div>
+  <div class="spacer"></div>
+  <div class="status" id="status" aria-live="polite"><i></i><span></span></div>
+  <button class="btn" id="btnSetup" data-i18n="setup"></button>
+  <button class="btn" id="btnShare" data-i18n="share"></button>
+  <button class="btn" id="btnExport" data-i18n="export"></button>
+  <button class="btn pri" id="btnSave" data-i18n="save"></button>
+  <div class="langs" role="group" aria-label="Language">
+    <button data-lang="es">ES</button><button data-lang="en">EN</button><button data-lang="he">עב</button>
+  </div>
+</header>
+
+<div class="app" id="app" data-view="tables">
+  <aside class="side" aria-labelledby="guestsH">
+    <div class="kpis">
+      <div class="kpi"><b id="kGuests">0</b><span data-i18n="k_guests"></span></div>
+      <div class="kpi"><b id="kSeated">0</b><span data-i18n="k_seated"></span></div>
+      <div class="kpi"><b id="kFree">0</b><span data-i18n="k_free"></span></div>
+    </div>
+    <h2 class="h" id="guestsH"><span data-i18n="unseated"></span><span id="unseatedCount"></span></h2>
+    <input class="search" id="search" type="search" autocomplete="off">
+    <p class="hint-tap" data-i18n="hint_tap"></p>
+    <div class="pool" id="pool" data-drop="pool"></div>
+    <form class="add" id="addForm" autocomplete="off">
+      <input id="addName" required>
+      <input id="addSize" type="number" min="1" max="30" value="1" aria-label="#">
+      <button class="btn pri" data-i18n="add"></button>
+    </form>
+    <div class="links">
+      <button class="btn" id="btnImport" data-i18n="import"></button>
+      <button class="btn ghost" id="btnClear" data-i18n="unseat_all"></button>
+    </div>
+  </aside>
+
+  <main class="board">
+    <div class="board-head">
+      <div><h1 data-i18n="title"></h1><p data-i18n="subtitle"></p></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+</div>
+
+<nav class="mtabs" aria-label="View">
+  <button data-view="guests" data-i18n="tab_guests"></button>
+  <button data-view="tables" data-i18n="tab_tables"></button>
+</nav>
+
+<!-- Setup -->
+<dialog id="dlgSetup">
+  <form method="dialog" class="dlg" id="setupForm">
+    <h2 data-i18n="s_title"></h2>
+    <p class="sub" data-i18n="s_sub"></p>
+    <div class="fields">
+      <label class="fld wide"><span data-i18n="s_couple"></span><input id="sCouple" placeholder="Rachel & Eitan"></label>
+      <label class="fld"><span data-i18n="s_guests"></span><input id="sGuests" type="number" min="1" max="3000" required></label>
+      <label class="fld"><span data-i18n="s_tables"></span><input id="sTables" type="number" min="1" max="300" required></label>
+      <label class="fld"><span data-i18n="s_seats"></span><input id="sSeats" type="number" min="1" max="40" required></label>
+    </div>
+    <div class="check" id="sCheck"></div>
+    <div class="actions">
+      <button class="btn ghost" value="cancel" id="sCancel" data-i18n="cancel"></button>
+      <button class="btn pri" value="ok" id="sOk" data-i18n="s_create"></button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Import -->
+<dialog id="dlgImport">
+  <form method="dialog" class="dlg">
+    <h2 data-i18n="i_title"></h2>
+    <p class="sub" data-i18n="i_sub"></p>
+    <label class="fld wide"><textarea id="iText" placeholder="Familia Cohen, 4&#10;Sara Levy, 2&#10;Daniel Mizrahi"></textarea></label>
+    <p class="sub" style="margin:10px 0 0"><label class="btn" style="display:inline-block"><span data-i18n="i_file"></span><input type="file" id="iFile" accept=".csv,.txt,.tsv" hidden></label></p>
+    <div class="actions">
+      <button class="btn ghost" value="cancel" data-i18n="cancel"></button>
+      <button class="btn pri" value="ok" id="iOk" data-i18n="i_ok"></button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Edit guest -->
+<dialog id="dlgGuest">
+  <form method="dialog" class="dlg">
+    <h2 data-i18n="g_title"></h2>
+    <div class="fields">
+      <label class="fld wide"><span data-i18n="g_name"></span><input id="gName" required></label>
+      <label class="fld"><span data-i18n="g_size"></span><input id="gSize" type="number" min="1" max="30"></label>
+      <label class="fld wide"><span data-i18n="g_of"></span><input id="gOf" list="gOfList" autocomplete="off"><datalist id="gOfList"></datalist></label>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" value="delete" id="gDelete" data-i18n="g_delete"></button>
+      <span class="spacer"></span>
+      <button class="btn ghost" value="cancel" data-i18n="cancel"></button>
+      <button class="btn pri" value="ok" data-i18n="g_ok"></button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Share -->
+<dialog id="dlgShare">
+  <form method="dialog" class="dlg">
+    <h2 data-i18n="sh_title"></h2>
+    <p class="sub" data-i18n="sh_sub"></p>
+    <div class="copyrow"><input id="shLink" readonly><button class="btn pri" type="button" id="shCopy" data-i18n="copy"></button></div>
+    <p class="sub" id="shNote" style="margin:12px 0 0"></p>
+    <div class="actions"><button class="btn" value="ok" data-i18n="close"></button></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+'use strict';
+/* ===== CONFIG ===== */
+var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyMXEvgIKOBkOClcrYgCEgar6tv85e5gY8MwyWhv-XyxtVTU9oIGHyvQclKYUf7Zjbf/exec';   // Apps Script "Vita · Mesas" (vacío = solo guarda en este navegador)
+var GUEST_PAGE = location.origin + '/mesa';
+
+var I18N = {
+es:{brand:'Vita Experience · Acomodo de mesas',setup:'Configurar',share:'Link para invitados',export:'Descargar lista',save:'Guardar',
+k_guests:'invitados',k_seated:'sentados',k_free:'lugares libres',unseated:'Sin mesa',search_ph:'Buscar invitado…',
+hint_tap:'Toca un invitado y luego toca la mesa donde quieres sentarlo.',add_ph:'Nombre o familia',add:'Agregar',import:'Cargar lista',unseat_all:'Quitar a todos de sus mesas',
+title:'Su acomodo de mesas',subtitle:'Arrastren a cada invitado a su mesa. Su avance se guarda solo.',tab_guests:'Invitados',tab_tables:'Mesas',
+s_title:'Armemos su salón',s_sub:'Con tres datos creamos el mapa de mesas. Después pueden cambiar nombres y lugares de cada mesa.',s_couple:'Nombres de los novios',
+s_guests:'¿Cuántos invitados?',s_tables:'¿Cuántas mesas?',s_seats:'¿Asientos por mesa?',s_create:'Crear mapa',s_update:'Actualizar mapa',cancel:'Cancelar',
+s_ok:'Capacidad: {cap} lugares para {g} invitados. Sobran {d}.',s_exact:'Capacidad: {cap} lugares para {g} invitados. Justo a la medida.',
+s_bad:'Faltan {d} lugares: {cap} lugares para {g} invitados. Suban mesas o asientos por mesa.',s_remove:'Se van a quitar {n} mesas; sus invitados regresan a la lista.',
+i_title:'Cargar su lista',i_sub:'Peguen su lista desde Excel o WhatsApp: un invitado o familia por renglón. Si una familia ocupa varios lugares, pongan el número al final (Familia Cohen, 4). Para un acompañante: Ana Levy, +1 de David Levy.',
+i_file:'o subir archivo CSV',i_ok:'Agregar a la lista',g_title:'Editar invitado',g_name:'Nombre',g_size:'Lugares que ocupa',g_delete:'Eliminar',g_ok:'Guardar',g_of:'Acompañante de (opcional)',plus_of:'+1 de {n}',
+sh_title:'Link para sus invitados',sh_sub:'Este es el link del QR que se pone en la entrada de la boda. Cada invitado escribe su nombre y ve su mesa.',
+sh_local:'Importante: su acomodo todavía solo está guardado en este navegador. Vita lo conecta a la nube para que el QR funcione el día de la boda.',
+copy:'Copiar',close:'Listo',copied:'Link copiado',table:'Mesa',seats_lbl:'Lugares',remove_table:'Quitar mesa',add_table:'+ Agregar mesa',
+saved_local:'Guardado en este navegador',saved_cloud:'Guardado',saving:'Guardando…',save_err:'No se pudo guardar en la nube; sigue guardado aquí',loading:'Cargando…',
+pool_empty:'Todos tienen mesa. ¡Perfecto!',pool_empty_start:'Agreguen invitados abajo o carguen su lista.',drop_here:'Suelten aquí',
+confirm_unseat:'¿Regresar a todos los invitados a la lista?',confirm_del_table:'¿Quitar esta mesa? Sus invitados regresan a la lista.',
+added:'{n} invitados agregados',over:'Esta mesa ya está llena',exported:'Lista descargada',people:'pers.'},
+en:{brand:'Vita Experience · Seating plan',setup:'Set up',share:'Guest link',export:'Download list',save:'Save',
+k_guests:'guests',k_seated:'seated',k_free:'free seats',unseated:'Not seated',search_ph:'Search a guest…',
+hint_tap:'Tap a guest, then tap the table where you want them.',add_ph:'Name or family',add:'Add',import:'Load list',unseat_all:'Unseat everyone',
+title:'Your seating plan',subtitle:'Drag each guest to their table. Your progress saves automatically.',tab_guests:'Guests',tab_tables:'Tables',
+s_title:'Let’s set up your room',s_sub:'Three numbers and we create your table map. You can rename tables and change seats later.',s_couple:'Couple’s names',
+s_guests:'How many guests?',s_tables:'How many tables?',s_seats:'Seats per table?',s_create:'Create map',s_update:'Update map',cancel:'Cancel',
+s_ok:'Capacity: {cap} seats for {g} guests. {d} to spare.',s_exact:'Capacity: {cap} seats for {g} guests. A perfect fit.',
+s_bad:'{d} seats short: {cap} seats for {g} guests. Add tables or seats per table.',s_remove:'{n} tables will be removed; their guests go back to the list.',
+i_title:'Load your list',i_sub:'Paste your list from Excel or WhatsApp: one guest or family per line. If a family takes several seats, add the number at the end (Cohen Family, 4). For a plus-one: Ana Levy, +1 of David Levy.',
+i_file:'or upload a CSV file',i_ok:'Add to list',g_title:'Edit guest',g_name:'Name',g_size:'Seats taken',g_delete:'Delete',g_ok:'Save',g_of:'Plus-one of (optional)',plus_of:'{n}’s +1',
+sh_title:'Your guests’ link',sh_sub:'This is the link behind the QR at the wedding entrance. Each guest types their name and sees their table.',
+sh_local:'Important: your plan is only saved in this browser for now. Vita connects it to the cloud so the QR works on the wedding day.',
+copy:'Copy',close:'Done',copied:'Link copied',table:'Table',seats_lbl:'Seats',remove_table:'Remove table',add_table:'+ Add table',
+saved_local:'Saved in this browser',saved_cloud:'Saved',saving:'Saving…',save_err:'Couldn’t save to the cloud; still saved here',loading:'Loading…',
+pool_empty:'Everyone has a table. Perfect!',pool_empty_start:'Add guests below or load your list.',drop_here:'Drop here',
+confirm_unseat:'Move every guest back to the list?',confirm_del_table:'Remove this table? Its guests go back to the list.',
+added:'{n} guests added',over:'This table is full',exported:'List downloaded',people:'ppl'},
+he:{brand:'Vita Experience · סידורי הושבה',setup:'הגדרות',share:'קישור לאורחים',export:'הורדת רשימה',save:'שמירה',
+k_guests:'אורחים',k_seated:'הושבו',k_free:'מקומות פנויים',unseated:'בלי שולחן',search_ph:'חיפוש אורח…',
+hint_tap:'הקישו על אורח ואז על השולחן שבו תרצו להושיב אותו.',add_ph:'שם או משפחה',add:'הוספה',import:'טעינת רשימה',unseat_all:'להוציא את כולם מהשולחנות',
+title:'סידורי ההושבה שלכם',subtitle:'גררו כל אורח לשולחן שלו. ההתקדמות נשמרת אוטומטית.',tab_guests:'אורחים',tab_tables:'שולחנות',
+s_title:'בואו נבנה את האולם',s_sub:'שלושה נתונים ואנחנו יוצרים את מפת השולחנות. אפשר לשנות שמות ומקומות אחר כך.',s_couple:'שמות החתן והכלה',
+s_guests:'כמה אורחים?',s_tables:'כמה שולחנות?',s_seats:'כמה מקומות בשולחן?',s_create:'יצירת מפה',s_update:'עדכון המפה',cancel:'ביטול',
+s_ok:'קיבולת: {cap} מקומות ל-{g} אורחים. נשארים {d}.',s_exact:'קיבולת: {cap} מקומות ל-{g} אורחים. בדיוק.',
+s_bad:'חסרים {d} מקומות: {cap} מקומות ל-{g} אורחים. הוסיפו שולחנות או מקומות.',s_remove:'{n} שולחנות יוסרו; האורחים שלהם חוזרים לרשימה.',
+i_title:'טעינת הרשימה',i_sub:'הדביקו את הרשימה מאקסל או מוואטסאפ: אורח או משפחה בכל שורה. אם משפחה תופסת כמה מקומות, כתבו את המספר בסוף (משפחת כהן, 4). למלווה: ענבל לוי, +1 של דוד לוי.',
+i_file:'או העלאת קובץ CSV',i_ok:'הוספה לרשימה',g_title:'עריכת אורח',g_name:'שם',g_size:'מקומות',g_delete:'מחיקה',g_ok:'שמירה',g_of:'מלווה של (לא חובה)',plus_of:'+1 של {n}',
+sh_title:'הקישור לאורחים',sh_sub:'זה הקישור של ה-QR בכניסה לחתונה. כל אורח כותב את שמו ורואה את השולחן שלו.',
+sh_local:'חשוב: הסידור שמור כרגע רק בדפדפן הזה. Vita מחברת אותו לענן כדי שה-QR יעבוד ביום החתונה.',
+copy:'העתקה',close:'סיום',copied:'הקישור הועתק',table:'שולחן',seats_lbl:'מקומות',remove_table:'הסרת שולחן',add_table:'+ הוספת שולחן',
+saved_local:'נשמר בדפדפן הזה',saved_cloud:'נשמר',saving:'שומר…',save_err:'לא הצלחנו לשמור בענן; עדיין שמור כאן',loading:'טוען…',
+pool_empty:'לכולם יש שולחן. מושלם!',pool_empty_start:'הוסיפו אורחים למטה או טענו רשימה.',drop_here:'שחררו כאן',
+confirm_unseat:'להחזיר את כל האורחים לרשימה?',confirm_del_table:'להסיר את השולחן? האורחים חוזרים לרשימה.',
+added:'נוספו {n} אורחים',over:'השולחן מלא',exported:'הרשימה הורדה',people:'אנ׳'}
+};
+
+/* ===== state ===== */
+var qs = new URLSearchParams(location.search);
+var WID = (qs.get('b') || 'demo').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,40) || 'demo';
+var KEY = qs.get('k') || '';
+var LKEY = 'vx-mesas-' + WID;
+var lang = qs.get('lang') || localStorage.getItem('vx-lang') || ((navigator.language||'es').slice(0,2)==='he'?'he':((navigator.language||'es').slice(0,2)==='en'?'en':'es'));
+if(!I18N[lang]) lang='es';
+var plan = null;           // {v,couple,expected,tables:[{id,name,seats}],guests:[{id,name,size,table}],updated}
+var selected = null;       // guest id (tap-to-seat mode)
+var dirty = false, cloudTimer = null, localTimer = null;
+
+var $ = function(s,r){return (r||document).querySelector(s)};
+var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function t(k,v){var s=(I18N[lang][k]!=null?I18N[lang][k]:I18N.es[k])||k; if(v)Object.keys(v).forEach(function(x){s=s.split('{'+x+'}').join(v[x])}); return s}
+function uid(){return Math.random().toString(36).slice(2,9)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim()}
+function toast(msg){var el=$('#toast');el.textContent=msg;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){el.classList.remove('on')},1900)}
+
+/* ===== i18n ===== */
+function applyLang(){
+  document.documentElement.lang = lang; document.documentElement.dir = lang==='he'?'rtl':'ltr';
+  $$('[data-i18n]').forEach(function(el){el.textContent=t(el.getAttribute('data-i18n'))});
+  $$('.langs button').forEach(function(b){b.setAttribute('aria-pressed', b.dataset.lang===lang)});
+  $('#search').placeholder=t('search_ph'); $('#addName').placeholder=t('add_ph');
+  localStorage.setItem('vx-lang',lang);
+  if(lastStatus[1]) setStatus(lastStatus[0],lastStatus[1]);
+  if(localizeTables()) changed(); else render();
+}
+$$('.langs button').forEach(function(b){b.onclick=function(){lang=b.dataset.lang;applyLang()}});
+
+/* ===== persistence ===== */
+var lastStatus=['',''];
+function setStatus(kind,key){lastStatus=[kind,key];var s=$('#status');s.className='status '+(kind||'');s.querySelector('span').textContent=key?t(key):''}
+var AUTO_TABLE=/^(?:Mesa|Table|שולחן)\s+(\d+)$/;
+function localizeTables(){ var ch=false; if(!plan)return ch; plan.tables.forEach(function(tb){var m=String(tb.name||'').match(AUTO_TABLE); if(m){var n=t('table')+' '+m[1]; if(n!==tb.name){tb.name=n;ch=true}}}); return ch }
+function saveLocal(){ if(!plan)return; plan.updated=new Date().toISOString(); try{localStorage.setItem(LKEY,JSON.stringify(plan))}catch(e){} }
+function changed(){
+  dirty=true; render();
+  clearTimeout(localTimer); localTimer=setTimeout(function(){saveLocal(); if(!ENDPOINT||!KEY)setStatus('ok','saved_local')},400);
+  if(ENDPOINT&&KEY){setStatus('busy','saving'); clearTimeout(cloudTimer); cloudTimer=setTimeout(saveCloud,2500)}
+}
+function saveCloud(){
+  saveLocal();
+  if(!ENDPOINT||!KEY){setStatus('ok','saved_local');toast(t('saved_local'));return Promise.resolve()}
+  setStatus('busy','saving');
+  return fetch(ENDPOINT,{method:'POST',body:JSON.stringify({action:'save',b:WID,k:KEY,plan:plan})})
+    .then(function(r){return r.json()}).then(function(r){if(!r||!r.ok)throw 0; dirty=false; setStatus('ok','saved_cloud')})
+    .catch(function(){setStatus('err','save_err')});
+}
+function loadPlan(){
+  var local=null; try{local=JSON.parse(localStorage.getItem(LKEY)||'null')}catch(e){}
+  if(ENDPOINT&&KEY){
+    setStatus('busy','loading');
+    return fetch(ENDPOINT+'?action=load&b='+encodeURIComponent(WID)+'&k='+encodeURIComponent(KEY))
+      .then(function(r){return r.json()})
+      .then(function(r){
+        if(!r||!r.ok)throw 0;
+        var cloud=r.plan;
+        // keep whichever is newer (lets them keep working offline)
+        plan = (local&&cloud&&local.updated>(cloud.updated||'')) ? local : (cloud||local);
+        if(!plan&&r.couple) plan=blank(r.couple);
+        setStatus('ok','saved_cloud');
+      }).catch(function(){plan=local;setStatus('err','save_err')});
+  }
+  plan=local; return Promise.resolve();
+}
+window.addEventListener('beforeunload',function(e){saveLocal(); if(dirty&&ENDPOINT&&KEY){navigator.sendBeacon&&navigator.sendBeacon(ENDPOINT,JSON.stringify({action:'save',b:WID,k:KEY,plan:plan}))}});
+
+function blank(couple){return {v:1,couple:couple||'',expected:0,tables:[],guests:[],updated:''}}
+
+/* ===== helpers ===== */
+function guestsAt(tid){return plan.guests.filter(function(g){return g.table===tid})}
+function used(tid){return guestsAt(tid).reduce(function(a,g){return a+(+g.size||1)},0)}
+function tableById(id){for(var i=0;i<plan.tables.length;i++)if(plan.tables[i].id===id)return plan.tables[i];return null}
+function guestById(id){for(var i=0;i<plan.guests.length;i++)if(plan.guests[i].id===id)return plan.guests[i];return null}
+function seat(gid,tid){
+  var g=guestById(gid); if(!g)return;
+  if(tid){var tb=tableById(tid); if(tb && used(tid)+(+g.size||1)-(g.table===tid?(+g.size||1):0) > tb.seats) toast(t('over'));}
+  var from=g.table; g.table=tid||null;
+  // companions (+1) follow their host when they were with them or still unseated
+  plan.guests.forEach(function(c){ if(c!==g && c.of && norm(c.of)===norm(g.name) && (!c.table || c.table===from)) c.table=g.table; });
+  selected=null; changed();
+}
+
+/* ===== render ===== */
+function render(){
+  if(!plan)return;
+  $('#coupleTitle').textContent = plan.couple || '—';
+  document.title = 'Vita · ' + (plan.couple||t('title'));
+  var total=0, seated=0, cap=0;
+  plan.guests.forEach(function(g){var n=+g.size||1; total+=n; if(g.table)seated+=n});
+  plan.tables.forEach(function(tb){cap+=+tb.seats||0});
+  $('#kGuests').textContent=total; $('#kSeated').textContent=seated; $('#kFree').textContent=Math.max(cap-seated,0);
+
+  // pool
+  var q=norm($('#search').value), pool=$('#pool');
+  var un=plan.guests.filter(function(g){return !g.table});
+  $('#unseatedCount').textContent=un.length?un.reduce(function(a,g){return a+(+g.size||1)},0):'';
+  var list=un.filter(function(g){return !q||norm(g.name).indexOf(q)>-1});
+  pool.innerHTML = list.length ? list.map(chip).join('') : '<div class="empty">'+esc(plan.guests.length?t('pool_empty'):t('pool_empty_start'))+'</div>';
+  // when searching, also show seated matches (so they can find and move someone)
+  if(q){ var seatedHits=plan.guests.filter(function(g){return g.table&&norm(g.name).indexOf(q)>-1});
+    if(seatedHits.length) pool.innerHTML += seatedHits.map(function(g){return chip(g).replace('<span class="n">','<span class="n">'+esc((tableById(g.table)||{}).name||'')+' · ')}).join(''); }
+
+  // tables
+  var grid=$('#grid');
+  grid.innerHTML = plan.tables.map(function(tb){
+    var gs=guestsAt(tb.id), u=used(tb.id), n=+tb.seats||0;
+    var cls='table'+(u===n&&n?' full':'')+(u>n?' overflow':'');
+    var seats='', total=Math.max(n,u);
+    for(var i=0;i<total;i++){var a=(i/total)*2*Math.PI-Math.PI/2, r=46;
+      seats+='<span class="seat'+(i<u?(i>=n?' ov':' on'):'')+'" style="left:'+(50+r*Math.cos(a)).toFixed(2)+'%;top:'+(50+r*Math.sin(a)).toFixed(2)+'%"></span>'}
+    return '<section class="'+cls+'" data-drop="'+tb.id+'" aria-label="'+esc(tb.name)+'">'+
+      '<div class="ring">'+seats+'<div class="disc"><input value="'+esc(tb.name)+'" data-rename="'+tb.id+'" aria-label="'+esc(t('table'))+'"><b dir="ltr">'+u+' / '+n+'</b></div></div>'+
+      '<div class="tguests">'+gs.map(chip).join('')+'</div>'+
+      '<div class="tfoot"><label>'+esc(t('seats_lbl'))+' <input type="number" min="1" max="40" value="'+n+'" data-seats="'+tb.id+'"></label><button type="button" data-deltable="'+tb.id+'">'+esc(t('remove_table'))+'</button></div>'+
+    '</section>';
+  }).join('') + '<button class="addtable" id="addTable" type="button">'+esc(t('add_table'))+'</button>';
+}
+function chip(g){
+  var n=+g.size||1;
+  return '<div class="chip'+(selected===g.id?' sel':'')+'" data-gid="'+g.id+'" tabindex="0" role="button">'+
+    '<span class="n">'+esc(g.name)+(g.of?' <span class="of">('+esc(t('plus_of',{n:g.of}))+')</span>':'')+'</span>'+(n>1?'<span class="s">'+n+' '+esc(t('people'))+'</span>':'')+
+    (g.table?'<button class="x" type="button" data-unseat="'+g.id+'" aria-label="×">×</button>':'')+'</div>';
+}
+
+/* ===== table edits ===== */
+document.addEventListener('change',function(e){
+  var el=e.target;
+  if(el.dataset.rename){var tb=tableById(el.dataset.rename); if(tb){tb.name=el.value.trim()||tb.name; changed()}}
+  if(el.dataset.seats){var tb2=tableById(el.dataset.seats); if(tb2){tb2.seats=Math.max(1,Math.min(40,+el.value||tb2.seats)); changed()}}
+});
+document.addEventListener('keydown',function(e){ if(e.target.dataset&&e.target.dataset.rename&&e.key==='Enter'){e.target.blur()} });
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-unseat],[data-deltable],#addTable');
+  if(!el)return;
+  if(el.dataset.unseat){seat(el.dataset.unseat,null);return}
+  if(el.dataset.deltable){ if(guestsAt(el.dataset.deltable).length && !confirm(t('confirm_del_table')))return;
+    plan.guests.forEach(function(g){if(g.table===el.dataset.deltable)g.table=null});
+    plan.tables=plan.tables.filter(function(tb){return tb.id!==el.dataset.deltable}); changed(); return}
+  if(el.id==='addTable'){var last=plan.tables[plan.tables.length-1];
+    plan.tables.push({id:uid(),name:t('table')+' '+(plan.tables.length+1),seats:last?last.seats:10}); changed()}
+});
+
+/* ===== drag & drop (pointer events: mouse + touch) + tap-to-seat ===== */
+var drag=null;
+document.addEventListener('pointerdown',function(e){
+  var c=e.target.closest('.chip'); if(!c||e.target.closest('.x'))return;
+  drag={gid:c.dataset.gid,el:c,x:e.clientX,y:e.clientY,moved:false,ghost:null,pid:e.pointerId};
+});
+document.addEventListener('pointermove',function(e){
+  if(!drag||e.pointerId!==drag.pid)return;
+  var dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+  if(!drag.moved && Math.hypot(dx,dy)>6){
+    drag.moved=true; var r=drag.el.getBoundingClientRect();
+    drag.ox=drag.x-r.left; drag.oy=drag.y-r.top;
+    drag.ghost=drag.el.cloneNode(true); drag.ghost.classList.add('ghost-drag'); drag.ghost.style.width=r.width+'px';
+    document.body.appendChild(drag.ghost); drag.el.classList.add('dragging');
+  }
+  if(drag.moved){
+    e.preventDefault();
+    drag.ghost.style.left=(e.clientX-drag.ox)+'px'; drag.ghost.style.top=(e.clientY-drag.oy)+'px';
+    $$('.over').forEach(function(x){x.classList.remove('over')});
+    var tgt=dropTarget(e.clientX,e.clientY); if(tgt)tgt.classList.add('over');
+    autoscroll(e.clientY);
+  }
+},{passive:false});
+document.addEventListener('pointerup',function(e){
+  if(!drag||e.pointerId!==drag.pid)return;
+  var d=drag; drag=null;
+  if(d.moved){
+    d.ghost.remove(); d.el.classList.remove('dragging'); $$('.over').forEach(function(x){x.classList.remove('over')});
+    var tgt=dropTarget(e.clientX,e.clientY);
+    if(tgt){var id=tgt.dataset.drop; seat(d.gid, id==='pool'?null:id)}
+  } else {
+    // a tap: select for tap-to-seat, or open editor on second tap
+    if(selected===d.gid){openGuest(d.gid)} else {selected=d.gid; render(); if(innerWidth<=820){setView('tables')}}
+  }
+});
+document.addEventListener('pointercancel',function(){ if(drag&&drag.ghost){drag.ghost.remove();drag.el.classList.remove('dragging')} drag=null; $$('.over').forEach(function(x){x.classList.remove('over')}) });
+function dropTarget(x,y){var el=document.elementFromPoint(x,y);return el?el.closest('[data-drop]'):null}
+function autoscroll(y){var b=$('.board'); if(y>innerHeight-60)b.scrollBy(0,14); else if(y<130)b.scrollBy(0,-14)}
+// tap a table while a guest is selected
+document.addEventListener('click',function(e){
+  if(!selected)return;
+  if(e.target.closest('.chip,input,button,dialog'))return;
+  var tgt=e.target.closest('[data-drop]'); if(!tgt)return;
+  seat(selected, tgt.dataset.drop==='pool'?null:tgt.dataset.drop);
+});
+document.addEventListener('keydown',function(e){
+  var c=e.target.closest&&e.target.closest('.chip'); if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openGuest(c.dataset.gid)}
+  if(e.key==='Escape'&&selected){selected=null;render()}
+});
+
+/* ===== sidebar actions ===== */
+$('#search').addEventListener('input',render);
+$('#addForm').addEventListener('submit',function(e){
+  e.preventDefault(); var name=$('#addName').value.trim(); if(!name)return;
+  plan.guests.push({id:uid(),name:name,size:Math.max(1,+$('#addSize').value||1),table:null});
+  $('#addName').value=''; $('#addSize').value=1; $('#addName').focus(); changed();
+});
+$('#btnClear').onclick=function(){ if(confirm(t('confirm_unseat'))){plan.guests.forEach(function(g){g.table=null});changed()} };
+
+/* import */
+function parseList(txt){
+  var out=[];
+  txt.split(/\r?\n/).forEach(function(line){
+    line=line.replace(/^﻿/,'').trim(); if(!line)return;
+    var parts=line.split(/\t|;|,/).map(function(s){return s.replace(/^"|"$/g,'').trim()}).filter(Boolean);
+    if(!parts.length)return;
+    var size=1, last=parts[parts.length-1];
+    if(parts.length>1 && /^\d{1,2}$/.test(last)){size=+last; parts.pop()}
+    else { var m=parts[0].match(/^(.*?)[\s(x×]+(\d{1,2})\)?$/); if(m&&parts.length===1){parts[0]=m[1].trim(); size=+m[2]} }
+    var of='';
+    parts=parts.filter(function(x){ var m=x.match(/^\(?\s*\+\s*\d*\s*(?:de|of|של)\s+(.+?)\)?$/i); if(m){of=m[1].trim();return false} return true; });
+    if(!of){ var pm=(parts[0]||'').match(/^(.*?)\s*\(\s*\+\s*\d*\s*(?:de|of|של)\s+(.+?)\)$/i); if(pm){parts[0]=pm[1];of=pm[2].trim()} }
+    var name=parts.join(' ').trim();
+    if(/^(nombre|name|שם|invitado|guest)s?$/i.test(name))return;   // header row
+    if(name)out.push({id:uid(),name:name,size:Math.max(1,Math.min(30,size)),table:null,of:of||undefined});
+  });
+  return out;
+}
+$('#btnImport').onclick=function(){$('#iText').value='';$('#dlgImport').showModal()};
+$('#iFile').onchange=function(){var f=this.files[0]; if(!f)return; var r=new FileReader(); r.onload=function(){$('#iText').value=r.result}; r.readAsText(f)};
+$('#dlgImport').addEventListener('close',function(){
+  if(this.returnValue!=='ok')return; var add=parseList($('#iText').value);
+  if(!add.length)return; plan.guests=plan.guests.concat(add); changed(); toast(t('added',{n:add.length}));
+});
+
+/* edit guest */
+var editing=null;
+function openGuest(gid){var g=guestById(gid); if(!g)return; editing=gid; $('#gName').value=g.name; $('#gSize').value=g.size||1; $('#gOf').value=g.of||'';
+  $('#gOfList').innerHTML=plan.guests.filter(function(x){return x!==g}).map(function(x){return '<option value="'+esc(x.name)+'">'}).join(''); $('#dlgGuest').returnValue=''; $('#dlgGuest').showModal()}
+$('#gDelete').addEventListener('click',function(){ $('#dlgGuest').close('delete') });
+$('#dlgGuest').addEventListener('close',function(){
+  var g=guestById(editing); editing=null; selected=null; if(!g){render();return}
+  if(this.returnValue==='delete'){plan.guests=plan.guests.filter(function(x){return x!==g}); changed(); return}
+  if(this.returnValue==='ok'){g.name=$('#gName').value.trim()||g.name; g.size=Math.max(1,Math.min(30,+$('#gSize').value||1)); g.of=$('#gOf').value.trim()||undefined; changed(); return}
+  render();
+});
+
+/* ===== setup (mini form) ===== */
+function openSetup(first){
+  $('#sCouple').value=plan.couple||'';
+  var cap=plan.tables.reduce(function(a,tb){return a+(+tb.seats||0)},0);
+  $('#sGuests').value=plan.expected||plan.guests.reduce(function(a,g){return a+(+g.size||1)},0)||'';
+  $('#sTables').value=plan.tables.length||'';
+  $('#sSeats').value=plan.tables.length?Math.round(cap/plan.tables.length):10;
+  $('#sOk').textContent=t(plan.tables.length?'s_update':'s_create');
+  $('#sCancel').hidden=!!first; checkSetup(); $('#dlgSetup').returnValue=''; $('#dlgSetup').showModal();
+}
+function checkSetup(){
+  var g=+$('#sGuests').value||0, n=+$('#sTables').value||0, s=+$('#sSeats').value||0, cap=n*s, el=$('#sCheck');
+  var msgs=[];
+  if(g&&n&&s){ if(cap<g){msgs.push(t('s_bad',{cap:cap,g:g,d:g-cap})); el.className='check bad'}
+    else {msgs.push(t(cap===g?'s_exact':'s_ok',{cap:cap,g:g,d:cap-g})); el.className='check'} }
+  else el.className='check';
+  if(n && n<plan.tables.length) msgs.push(t('s_remove',{n:plan.tables.length-n}));
+  el.textContent=msgs.join(' '); el.hidden=!msgs.length;
+}
+['#sGuests','#sTables','#sSeats'].forEach(function(s){$(s).addEventListener('input',checkSetup)});
+$('#setupForm').addEventListener('keydown',function(e){if(e.key==='Escape'&&!plan.tables.length)e.preventDefault()});
+$('#dlgSetup').addEventListener('cancel',function(e){if(!plan.tables.length)e.preventDefault()});
+$('#dlgSetup').addEventListener('close',function(){
+  if(this.returnValue!=='ok')return;
+  var n=Math.max(1,+$('#sTables').value||1), s=Math.max(1,+$('#sSeats').value||10);
+  plan.couple=$('#sCouple').value.trim(); plan.expected=+$('#sGuests').value||0;
+  var oldSeats=plan.tables.length?Math.round(plan.tables.reduce(function(a,tb){return a+(+tb.seats||0)},0)/plan.tables.length):null;
+  // keep existing tables (names, guests); only set seats where they still had the old default
+  plan.tables.forEach(function(tb){ if(oldSeats===null||tb.seats===oldSeats) tb.seats=s });
+  while(plan.tables.length<n) plan.tables.push({id:uid(),name:t('table')+' '+(plan.tables.length+1),seats:s});
+  if(plan.tables.length>n){ var gone=plan.tables.slice(n).map(function(tb){return tb.id});
+    plan.guests.forEach(function(g){if(gone.indexOf(g.table)>-1)g.table=null}); plan.tables=plan.tables.slice(0,n) }
+  changed();
+});
+$('#btnSetup').onclick=function(){openSetup(false)};
+
+/* ===== save / export / share ===== */
+$('#btnSave').onclick=function(){ clearTimeout(cloudTimer); saveCloud().then(function(){ if(ENDPOINT&&KEY&&!$('#status').classList.contains('err'))toast(t('saved_cloud')) }) };
+document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();$('#btnSave').click()}});
+$('#btnExport').onclick=function(){
+  var rows=[[t('table'),t('g_name'),t('g_size'),t('g_of')]];
+  plan.tables.forEach(function(tb){guestsAt(tb.id).forEach(function(g){rows.push([tb.name,g.name,g.size||1,g.of||''])})});
+  plan.guests.filter(function(g){return !g.table}).forEach(function(g){rows.push([t('unseated'),g.name,g.size||1,g.of||''])});
+  var csv='﻿'+rows.map(function(r){return r.map(function(c){c=String(c);return /[",;\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')}).join('\r\n');
+  var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download='Mesas - '+(plan.couple||'Vita')+'.csv'; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href)},2000); toast(t('exported'));
+};
+$('#btnShare').onclick=function(){
+  $('#shLink').value=GUEST_PAGE+'?b='+encodeURIComponent(WID);
+  $('#shNote').textContent=(ENDPOINT&&KEY)?'':t('sh_local'); $('#dlgShare').showModal();
+};
+$('#shCopy').onclick=function(){var i=$('#shLink');i.select();(navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).catch(function(){document.execCommand('copy')});toast(t('copied'))};
+
+/* ===== mobile tabs ===== */
+function setView(v){$('#app').dataset.view=v;$$('.mtabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.view===v)})}
+$$('.mtabs button').forEach(function(b){b.onclick=function(){setView(b.dataset.view)}});
+setView(innerWidth<=820?'guests':'tables');
+
+/* ===== boot ===== */
+loadPlan().then(function(){
+  if(!plan) plan=blank('');
+  applyLang();
+  if(!ENDPOINT||!KEY) setStatus('ok','saved_local');
+  if(!plan.tables.length) openSetup(true);
+});
+})();
+</script>
+</body>
+</html>
