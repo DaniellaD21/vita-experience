@@ -1,3 +1,4 @@
+# Buscadores y asistentes de IA son bienvenidos.
 User-agent: *
 Allow: /
 Disallow: /detalles
@@ -5,4 +6,20 @@ Disallow: /blindfate/
 Disallow: /invitacion
 Disallow: /mesa
 
-Sitemap: https://vitaexperience.studio/sitemap.xml
+# Buscadores con IA (ChatGPT, Claude, Perplexity, Google, Bing)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Bingbot
+Allow: /
+Disallow: /detalles
+Disallow: /blindfate/
+Disallow: /mesa
+
+Sitemap: https://www.vitaexperience.studio/sitemap.xml
