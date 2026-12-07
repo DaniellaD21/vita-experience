@@ -236,7 +236,7 @@ textarea{resize:vertical;min-height:170px;font-family:var(--f-body)!important;fo
     <h2 data-i18n="i_title"></h2>
     <p class="sub" data-i18n="i_sub"></p>
     <label class="fld wide"><textarea id="iText" placeholder="Familia Cohen, 4&#10;Sara Levy, 2&#10;Daniel Mizrahi"></textarea></label>
-    <p class="sub" style="margin:10px 0 0"><label class="btn" style="display:inline-block"><span data-i18n="i_file"></span><input type="file" id="iFile" accept=".csv,.txt,.tsv" hidden></label></p>
+    <p class="sub" style="margin:10px 0 0"><label class="btn" style="display:inline-block"><span data-i18n="i_file"></span><input type="file" id="iFile" accept=".xlsx,.xlsm,.xls,.csv,.txt,.tsv,.pdf" hidden></label></p>
     <div class="actions">
       <button class="btn ghost" value="cancel" data-i18n="cancel"></button>
       <button class="btn pri" value="ok" id="iOk" data-i18n="i_ok"></button>
@@ -291,8 +291,8 @@ s_title:'Armemos su salón',s_sub:'Con tres datos creamos el mapa de mesas. Desp
 s_guests:'¿Cuántos invitados?',s_tables:'¿Cuántas mesas?',s_seats:'¿Asientos por mesa?',s_create:'Crear mapa',s_update:'Actualizar mapa',cancel:'Cancelar',
 s_ok:'Capacidad: {cap} lugares para {g} invitados. Sobran {d}.',s_exact:'Capacidad: {cap} lugares para {g} invitados. Justo a la medida.',
 s_bad:'Faltan {d} lugares: {cap} lugares para {g} invitados. Suban mesas o asientos por mesa.',s_remove:'Se van a quitar {n} mesas; sus invitados regresan a la lista.',
-i_title:'Cargar su lista',i_sub:'Peguen su lista desde Excel o WhatsApp: un invitado o familia por renglón. Si una familia ocupa varios lugares, pongan el número al final (Familia Cohen, 4). Para un acompañante: Ana Levy, +1 de David Levy.',
-i_file:'o subir archivo CSV',i_ok:'Agregar a la lista',g_title:'Editar invitado',g_name:'Nombre',g_size:'Lugares que ocupa',g_delete:'Eliminar',g_ok:'Guardar',g_of:'Acompañante de (opcional)',plus_of:'+1 de {n}',
+i_title:'Cargar su lista',i_sub:'Peguen su lista desde Excel o WhatsApp, o suban su archivo: un invitado o familia por renglón. Solo tomamos el nombre completo de cada invitado. Si una familia ocupa varios lugares, pongan el número al final (Familia Cohen, 4). Para un acompañante: Ana Levy, +1 de David Levy.',
+i_file:'o subir archivo (Excel, CSV o PDF)',i_reading:'Leyendo el archivo…',i_fail:'No pudimos leer ese archivo. Prueben copiando y pegando la lista.',i_read:'Tomamos solo el nombre completo de {n} invitados. Revísenlo y agréguenlo a la lista.',i_ok:'Agregar a la lista',g_title:'Editar invitado',g_name:'Nombre',g_size:'Lugares que ocupa',g_delete:'Eliminar',g_ok:'Guardar',g_of:'Acompañante de (opcional)',plus_of:'+1 de {n}',
 sh_title:'Link para sus invitados',sh_sub:'Este es el link del QR que se pone en la entrada de la boda. Cada invitado escribe su nombre y ve su mesa.',
 sh_local:'Importante: su acomodo todavía solo está guardado en este navegador. Vita lo conecta a la nube para que el QR funcione el día de la boda.',
 copy:'Copiar',close:'Listo',copied:'Link copiado',table:'Mesa',seats_lbl:'Lugares',remove_table:'Quitar mesa',add_table:'+ Agregar mesa',
@@ -308,8 +308,8 @@ s_title:'Let’s set up your room',s_sub:'Three numbers and we create your table
 s_guests:'How many guests?',s_tables:'How many tables?',s_seats:'Seats per table?',s_create:'Create map',s_update:'Update map',cancel:'Cancel',
 s_ok:'Capacity: {cap} seats for {g} guests. {d} to spare.',s_exact:'Capacity: {cap} seats for {g} guests. A perfect fit.',
 s_bad:'{d} seats short: {cap} seats for {g} guests. Add tables or seats per table.',s_remove:'{n} tables will be removed; their guests go back to the list.',
-i_title:'Load your list',i_sub:'Paste your list from Excel or WhatsApp: one guest or family per line. If a family takes several seats, add the number at the end (Cohen Family, 4). For a plus-one: Ana Levy, +1 of David Levy.',
-i_file:'or upload a CSV file',i_ok:'Add to list',g_title:'Edit guest',g_name:'Name',g_size:'Seats taken',g_delete:'Delete',g_ok:'Save',g_of:'Plus-one of (optional)',plus_of:'{n}’s +1',
+i_title:'Load your list',i_sub:'Paste your list from Excel or WhatsApp, or upload your file: one guest or family per line. We only take each guest’s full name. If a family takes several seats, add the number at the end (Cohen Family, 4). For a plus-one: Ana Levy, +1 of David Levy.',
+i_file:'or upload a file (Excel, CSV or PDF)',i_reading:'Reading the file…',i_fail:'We couldn’t read that file. Try copying and pasting the list.',i_read:'We took only the full name of {n} guests. Check it and add it to the list.',i_ok:'Add to list',g_title:'Edit guest',g_name:'Name',g_size:'Seats taken',g_delete:'Delete',g_ok:'Save',g_of:'Plus-one of (optional)',plus_of:'{n}’s +1',
 sh_title:'Your guests’ link',sh_sub:'This is the link behind the QR at the wedding entrance. Each guest types their name and sees their table.',
 sh_local:'Important: your plan is only saved in this browser for now. Vita connects it to the cloud so the QR works on the wedding day.',
 copy:'Copy',close:'Done',copied:'Link copied',table:'Table',seats_lbl:'Seats',remove_table:'Remove table',add_table:'+ Add table',
@@ -325,8 +325,8 @@ s_title:'בואו נבנה את האולם',s_sub:'שלושה נתונים וא�
 s_guests:'כמה אורחים?',s_tables:'כמה שולחנות?',s_seats:'כמה מקומות בשולחן?',s_create:'יצירת מפה',s_update:'עדכון המפה',cancel:'ביטול',
 s_ok:'קיבולת: {cap} מקומות ל-{g} אורחים. נשארים {d}.',s_exact:'קיבולת: {cap} מקומות ל-{g} אורחים. בדיוק.',
 s_bad:'חסרים {d} מקומות: {cap} מקומות ל-{g} אורחים. הוסיפו שולחנות או מקומות.',s_remove:'{n} שולחנות יוסרו; האורחים שלהם חוזרים לרשימה.',
-i_title:'טעינת הרשימה',i_sub:'הדביקו את הרשימה מאקסל או מוואטסאפ: אורח או משפחה בכל שורה. אם משפחה תופסת כמה מקומות, כתבו את המספר בסוף (משפחת כהן, 4). למלווה: ענבל לוי, +1 של דוד לוי.',
-i_file:'או העלאת קובץ CSV',i_ok:'הוספה לרשימה',g_title:'עריכת אורח',g_name:'שם',g_size:'מקומות',g_delete:'מחיקה',g_ok:'שמירה',g_of:'מלווה של (לא חובה)',plus_of:'+1 של {n}',
+i_title:'טעינת הרשימה',i_sub:'הדביקו את הרשימה מאקסל או מוואטסאפ, או העלו את הקובץ: אורח או משפחה בכל שורה. אנחנו לוקחים רק את השם המלא של כל אורח. אם משפחה תופסת כמה מקומות, כתבו את המספר בסוף (משפחת כהן, 4). למלווה: ענבל לוי, +1 של דוד לוי.',
+i_file:'או העלאת קובץ (Excel,‏ CSV או PDF)',i_reading:'קוראים את הקובץ…',i_fail:'לא הצלחנו לקרוא את הקובץ. נסו להעתיק ולהדביק את הרשימה.',i_read:'לקחנו רק את השם המלא של {n} אורחים. בדקו והוסיפו לרשימה.',i_ok:'הוספה לרשימה',g_title:'עריכת אורח',g_name:'שם',g_size:'מקומות',g_delete:'מחיקה',g_ok:'שמירה',g_of:'מלווה של (לא חובה)',plus_of:'+1 של {n}',
 sh_title:'הקישור לאורחים',sh_sub:'זה הקישור של ה-QR בכניסה לחתונה. כל אורח כותב את שמו ורואה את השולחן שלו.',
 sh_local:'חשוב: הסידור שמור כרגע רק בדפדפן הזה. Vita מחברת אותו לענן כדי שה-QR יעבוד ביום החתונה.',
 copy:'העתקה',close:'סיום',copied:'הקישור הועתק',table:'שולחן',seats_lbl:'מקומות',remove_table:'הסרת שולחן',add_table:'+ הוספת שולחן',
@@ -540,27 +540,148 @@ $('#addForm').addEventListener('submit',function(e){
 });
 $('#btnClear').onclick=function(){ if(confirm(t('confirm_unseat'))){plan.guests.forEach(function(g){g.table=null});changed()} };
 
-/* import */
-function parseList(txt){
-  var out=[];
-  txt.split(/\r?\n/).forEach(function(line){
-    line=line.replace(/^﻿/,'').trim(); if(!line)return;
-    var parts=line.split(/\t|;|,/).map(function(s){return s.replace(/^"|"$/g,'').trim()}).filter(Boolean);
-    if(!parts.length)return;
-    var size=1, last=parts[parts.length-1];
-    if(parts.length>1 && /^\d{1,2}$/.test(last)){size=+last; parts.pop()}
-    else { var m=parts[0].match(/^(.*?)[\s(x×]+(\d{1,2})\)?$/); if(m&&parts.length===1){parts[0]=m[1].trim(); size=+m[2]} }
-    var of='';
-    parts=parts.filter(function(x){ var m=x.match(/^\(?\s*\+\s*\d*\s*(?:de|of|של)\s+(.+?)\)?$/i); if(m){of=m[1].trim();return false} return true; });
-    if(!of){ var pm=(parts[0]||'').match(/^(.*?)\s*\(\s*\+\s*\d*\s*(?:de|of|של)\s+(.+?)\)$/i); if(pm){parts[0]=pm[1];of=pm[2].trim()} }
-    var name=parts.join(' ').trim();
-    if(/^(nombre|name|שם|invitado|guest)s?$/i.test(name))return;   // header row
-    if(name)out.push({id:uid(),name:name,size:Math.max(1,Math.min(30,size)),table:null,of:of||undefined});
+/* import: de cualquier lista (pegada, Excel, CSV o PDF) se toma solo el nombre completo,
+   los lugares que ocupa y, si aplica, de quién es acompañante. Correo, teléfono, mesa, notas, etc. se ignoran. */
+var H_NAME=/^(nombres?(\s+(completos?|del?\s+invitad[oa]s?))?|nombre\s+y\s+apellidos?|full\s*names?|names?|guests?(\s+names?)?|invitad[oa]s?|שם(\s+מלא)?|שם\s+האורח|אורחים?)$/i;
+var H_FIRST=/^(nombre(\s+de\s+pila)?|first(\s*name)?|given\s*name|שם\s+פרטי)$/i;
+var H_LAST=/^(apellidos?(\s+(paterno|materno))?|last(\s*name)?|surname|family\s*name|שם\s+משפחה)$/i;
+var H_SIZE=/^(lugares|pases|boletos|personas|cantidad|n[uú]mero|no\.?|#|asientos|cupo|seats|size|guests?\s*count|count|party\s*size|tickets|מקומות|כמות|מספר)$/i;
+var H_OF=/^(acompa[nñ]ante\s+de|\+1\s+de|plus[\s-]*one\s+of|invitad[oa]\s+de|מלווה\s+של)$/i;
+function cleanCell(s){return String(s==null?'':s).replace(/^﻿/,'').replace(/^"|"$/g,'').replace(/\s+/g,' ').trim()}
+function notName(s){
+  if(!s)return true;
+  if(/@|https?:|www\./i.test(s))return true;                         // correo o link
+  if(/^[\d\s+()\-./:]+$/.test(s))return true;                         // teléfono, número, fecha
+  if(/^(s[ií]|no|yes|confirmad[oa]s?|pendiente|tal vez|quiz[aá]s|maybe|true|false|x|✓|✔|כן|לא|novi[oa]|familia\s+(del?\s+)?novi[oa]|amig[oa]s?|mesa\s*\d*|table\s*\d*)$/i.test(s))return true;
+  return !/\p{L}/u.test(s);
+}
+function sizeOf(s){var m=String(s).match(/^\s*(\d{1,2})\s*$/);return m?+m[1]:0}
+function ofFrom(s){var m=String(s).match(/^\(?\s*\+\s*\d*\s*(?:de|of|של)\s+(.+?)\)?$/i);return m?m[1].trim():''}
+function rowsToGuests(rows){
+  rows=rows.map(function(r){return (r||[]).map(cleanCell)}).filter(function(r){return r.some(Boolean)});
+  var out=[], hi=-1, col={};
+  for(var i=0;i<Math.min(rows.length,10)&&hi<0;i++){
+    var c={};
+    rows[i].forEach(function(v,j){
+      var k=v.replace(/[:*]$/,'').trim();
+      if(c.name==null&&H_NAME.test(k))c.name=j;
+      else if(c.first==null&&H_FIRST.test(k))c.first=j;
+      else if(H_LAST.test(k)){ if(c.last==null)c.last=j; else if(c.last2==null)c.last2=j; }
+      else if(c.size==null&&H_SIZE.test(k))c.size=j;
+      else if(c.of==null&&H_OF.test(k))c.of=j;
+    });
+    if(c.name!=null||c.first!=null){hi=i;col=c}
+  }
+  rows.slice(hi+1).forEach(function(r){
+    var name='', size=1, of='';
+    if(hi>=0){
+      if(col.name!=null)name=r[col.name]||'';
+      if(col.first!=null&&(!name||col.name==null)){
+        name=[r[col.first],col.last!=null?r[col.last]:'',col.last2!=null?r[col.last2]:''].filter(Boolean).join(' ');
+      } else if(col.name!=null&&col.last!=null&&name&&r[col.last]&&name.indexOf(r[col.last])<0&&!/\s/.test(name)){
+        name+=' '+r[col.last];
+      }
+      if(col.size!=null&&sizeOf(r[col.size]))size=sizeOf(r[col.size]);
+      if(col.of!=null&&r[col.of])of=ofFrom(r[col.of])||r[col.of];
+    } else {
+      // sin encabezados: el primer dato que parezca nombre; si nombre y apellido vienen en columnas seguidas, se juntan
+      var idx=-1; for(var j=0;j<r.length;j++){ if(ofFrom(r[j]))continue; if(!notName(r[j])){idx=j;break} }
+      if(idx<0)return;
+      name=r[idx];
+      var nx=r[idx+1];
+      if(nx&&!notName(nx)&&!ofFrom(nx)&&!/\s/.test(name)&&name.split(' ').length===1&&nx.split(' ').length<=2&&!/^(familia|family|משפחת)/i.test(name))name+=' '+nx;
+      r.forEach(function(v,j){ if(j===idx)return; var o=ofFrom(v); if(o){of=o;return} if(sizeOf(v)&&j===r.length-1)size=sizeOf(v); });
+      var m=name.match(/^(.*?)[\s(x×]+(\d{1,2})\)?$/); if(m&&r.length===1){name=m[1].trim(); size=+m[2]}
+    }
+    var pm=name.match(/^(.*?)\s*\(\s*\+\s*\d*\s*(?:de|of|של)\s+(.+?)\)$/i); if(pm){name=pm[1];of=of||pm[2].trim()}
+    name=name.replace(/\s+/g,' ').trim();
+    if(!name||H_NAME.test(name)||H_FIRST.test(name)||/^(nombre|name|שם|invitado|guest)s?$/i.test(name))return;
+    out.push({id:uid(),name:name.slice(0,80),size:Math.max(1,Math.min(30,size||1)),table:null,of:of||undefined});
   });
   return out;
 }
+function splitLines(txt){
+  return String(txt).split(/\r?\n/).map(function(line){
+    line=line.replace(/^﻿/,'');
+    var sep=line.indexOf('\t')>=0?'\t':(line.indexOf(';')>=0?';':',');
+    return line.split(sep);
+  });
+}
+function parseList(txt){ return rowsToGuests(splitLines(txt)); }
+function guestsToText(list){
+  return list.map(function(g){ return g.name+(g.size>1?', '+g.size:'')+(g.of?', +1 '+(lang==='en'?'of':lang==='he'?'של':'de')+' '+g.of:''); }).join('\n');
+}
+var LIBS={};
+function loadLib(url){
+  if(!LIBS[url])LIBS[url]=new Promise(function(ok,ko){var s=document.createElement('script');s.src=url;s.crossOrigin='anonymous';s.onload=ok;s.onerror=function(){delete LIBS[url];ko(new Error('lib'))};document.head.appendChild(s)});
+  return LIBS[url];
+}
+var XLSX_URL='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+var PDF_URL='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+var PDFW_URL='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+function readExcel(buf){
+  return loadLib(XLSX_URL).then(function(){
+    var wb=XLSX.read(buf,{type:'array',cellDates:false});
+    var rows=[];
+    wb.SheetNames.forEach(function(n){ rows=rows.concat(XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:false,defval:'',blankrows:false})); });
+    return rows;
+  });
+}
+function readPdf(buf){
+  // el lector de PDF corre en esta misma página (no se abre ningún otro sitio)
+  return loadLib(PDF_URL).then(function(){return loadLib(PDFW_URL)}).then(function(){
+    return pdfjsLib.getDocument({data:new Uint8Array(buf),isEvalSupported:false}).promise;
+  }).then(function(pdf){
+    var pages=[]; for(var p=1;p<=Math.min(pdf.numPages,60);p++)pages.push(p);
+    return pages.reduce(function(acc,p){
+      return acc.then(function(rows){
+        return pdf.getPage(p).then(function(pg){return pg.getTextContent()}).then(function(tc){
+          var lines=[];
+          tc.items.forEach(function(it){
+            if(!it.str||!it.str.trim())return;
+            var y=it.transform[5], x=it.transform[4], ln=null;
+            for(var k=0;k<lines.length;k++){ if(Math.abs(lines[k].y-y)<=Math.max(2,(it.height||10)*0.4)){ln=lines[k];break} }
+            if(!ln){ln={y:y,items:[]};lines.push(ln)}
+            ln.items.push({x:x,w:it.width||0,s:it.str,h:it.height||10});
+          });
+          lines.sort(function(a,b){return b.y-a.y});
+          lines.forEach(function(ln){
+            ln.items.sort(function(a,b){return a.x-b.x});
+            var cells=[], cur='', end=null;
+            ln.items.forEach(function(it){
+              if(end!=null&&it.x-end>Math.max(12,it.h*1.2)){cells.push(cur);cur=''}
+              cur+=(cur&&end!=null&&it.x-end>1&&!/\s$/.test(cur)?' ':'')+it.s; end=it.x+it.w;
+            });
+            cells.push(cur);
+            rows.push(cells);
+          });
+          return rows;
+        });
+      });
+    },Promise.resolve([]));
+  });
+}
 $('#btnImport').onclick=function(){$('#iText').value='';$('#dlgImport').showModal()};
-$('#iFile').onchange=function(){var f=this.files[0]; if(!f)return; var r=new FileReader(); r.onload=function(){$('#iText').value=r.result}; r.readAsText(f)};
+$('#iFile').onchange=function(){
+  var input=this, f=input.files[0]; if(!f)return;
+  var ext=(f.name.split('.').pop()||'').toLowerCase();
+  if(f.size>15*1024*1024){toast(t('i_fail'));input.value='';return}
+  var r=new FileReader();
+  if(/^(xlsx|xlsm|xls|pdf)$/.test(ext)){
+    toast(t('i_reading'));
+    r.onload=function(){
+      (ext==='pdf'?readPdf(r.result):readExcel(r.result)).then(function(rows){
+        var list=rowsToGuests(rows);
+        if(!list.length)throw new Error('empty');
+        $('#iText').value=guestsToText(list); toast(t('i_read',{n:list.length}));
+      }).catch(function(){toast(t('i_fail'))}).then(function(){input.value=''});
+    };
+    r.readAsArrayBuffer(f);
+  } else {
+    r.onload=function(){ var list=parseList(r.result); $('#iText').value=list.length?guestsToText(list):r.result; if(list.length)toast(t('i_read',{n:list.length})); input.value=''; };
+    r.readAsText(f);
+  }
+};
 $('#dlgImport').addEventListener('close',function(){
   if(this.returnValue!=='ok')return; var add=parseList($('#iText').value);
   if(!add.length)return; plan.guests=plan.guests.concat(add); changed(); toast(t('added',{n:add.length}));
